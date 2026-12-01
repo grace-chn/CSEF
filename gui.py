@@ -3,6 +3,7 @@ import metpy
 from tkinter import *
 from tkinter import ttk
 from functools import partial
+import matplotlib.pyplot as plt
 
 # from backend import outputs
 
@@ -13,7 +14,8 @@ class WindowApplication(Tk):
     def __init__(self, outputs):
         super().__init__()
         self.outputs = outputs
-        self.geometry('550x300')
+        self.geometry('650x350')
+        self.resizable(False, False)
         self.title("CSEF Viewer")
 
         menubar = Menu(self)
@@ -39,6 +41,7 @@ class WindowApplication(Tk):
         self.timeRunCombo = ttk.Combobox(frame, values=self.timeRunOptions, state="readonly")
         self.timeRunCombo.set("Select a Time Run...")
         self.timeRunCombo.place(relx=0.29, rely=0.3, anchor='w')
+        self.timeRunCombo.bind("<<TimeRunComboEvent>>", self.onSelect)
 
         text3 = Label(frame, text="Select Member Parameter:")
         text3.place(relx=0.02, rely=0.4, anchor='w')
@@ -50,8 +53,7 @@ class WindowApplication(Tk):
         self.combo = ttk.Combobox(frame, values=list(self.dataOptions.keys()), state="readonly")
         self.combo.set("Select a dataset...")
         self.combo.place(relx=0.29, rely=0.4, anchor='w')
-
-        self.combo.bind("<<ComboboxSelected>>", self.onSelect)
+        self.combo.bind("<<DatasetComboEvent>>", self.onSelect)
 
     def takeInput(self, event=None):
         dateTextInput = self.dateBox.get()
