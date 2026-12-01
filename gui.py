@@ -44,8 +44,10 @@ class WindowApplication(Tk):
         text3.place(relx=0.02, rely=0.4, anchor='w')
 
         self.dataOptions = {"2m Temperature: Min": ("temp", "min"), 
-                            "2m Temperature: Max": ("temp", "min"), 
-                            "2m Temperature: Mean": ("temp", "min"), 
+                            "2m Temperature: Max": ("temp", "max"), 
+                            "2m Temperature: Mean": ("temp", "avg"), 
+                            "Dew Point: Mean": ("dpt", "avg"),
+                            "Reflectivity: Mean": ("ref", "mean")
                             }
         self.combo = ttk.Combobox(frame, values=list(self.dataOptions.keys()), state="readonly")
         self.combo.set("Select a dataset...")
