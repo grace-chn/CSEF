@@ -105,10 +105,7 @@ class WindowApplication(Tk):
         dataset_value = self.combo.get() # str
         dataparam_value = self.dataOptions.get(dataset_value) # tuple
 
-        backend.date = date_value
-        backend.run = runtime_value
-
-        backend.run_func()
+        backend.run_func(date_value, runtime_value)
 
         var_index, child = dataparam_value # eg. ('temp', 'max'), where 'temp' is the var_index, and 'max' is the child under 'temp' in the outputs table, this method should be good
 
